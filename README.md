@@ -1,4 +1,135 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# 🧾 POS Project Setup Guide
+
+## 🛠 Prerequisites
+
+Ensure the following software is installed on your system:
+
+- **XAMPP** (PHP 7.4+ & MySQL 5.6+): [Download XAMPP](https://www.apachefriends.org/download.html)
+- **Visual Studio Code**
+- **Node.js** (with npm)
+
+---
+
+## ⚙️ Step-by-Step Setup
+
+### 1. Add XAMPP to Environment Variables
+
+1. Open **Edit the system environment variables**.
+2. Click **Environment Variables** → under *System variables*, find and edit **Path**.
+3. Add your XAMPP directory path (e.g. `C:\xampp`).
+
+---
+
+### 2. Place the Project into `htdocs` Folder
+
+You have two options:
+
+#### **Option 1:**  
+Place **all project files** directly into:
+```
+C:\xampp\htdocs
+```
+> ⚠️ Do not include the project folder itself — only its contents.
+
+#### **Option 2:**  
+1. Place the entire project folder inside:
+   ```
+   C:\xampp\htdocs\pos
+   ```
+2. Open **XAMPP Control Panel**, click **Config** under Apache, and select **Apache (httpd.conf)**.
+3. Press **CTRL + F**, search for:
+   ```
+   DocumentRoot "C:/xampp/htdocs"
+   ```
+4. Replace it with:
+   ```
+   DocumentRoot "C:/xampp/htdocs/pos"
+   ```
+
+---
+
+### 3. Configure the `.env` File
+
+Open the `.env` file in your project root and ensure the following configurations match your local setup:
+
+```env
+APP_NAME=POS
+APP_ENV=local
+APP_KEY=base64:...
+APP_DEBUG=true
+APP_URL=http://localhost
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=pos
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+> 💡 Adjust values (especially `DB_USERNAME` and `DB_PASSWORD`) according to your XAMPP setup.
+
+---
+
+### 4. Import the Database
+
+1. Open **phpMyAdmin** and create a new database named **pos**.
+2. Select the **pos** database → go to the **Import** tab.
+3. Click **Choose File**, then select:
+   ```
+   C:\xampp\htdocs\pos\database\pos.sql
+   ```
+4. Click **Go** to import the SQL file.
+
+---
+
+### 5. Run Terminal Commands
+
+Make sure **Apache** and **MySQL** are both **running** in the XAMPP Control Panel.
+
+Then open your terminal in the project directory and run:
+
+```bash
+# Import database schema
+php artisan migrate
+
+# Install dependencies
+npm install
+
+# Run the development server
+npm run dev
+```
+
+Finally, open your browser and visit:
+```
+http://localhost
+```
+
+---
+
+## ✅ You're All Set!
+
+Your POS project should now be running locally on your system.
+If you encounter issues, ensure:
+- XAMPP services are running.
+- `.env` file is properly configured.
+- Database was successfully imported.
+
+---
+
+📘 **Developed using:**
+- Laravel (Backend)
+- MySQL (Database)
+- Node.js + Vite (Frontend)
+
+
+
+
+
+
+
+
+## <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
 
 <p align="center">
 <a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
